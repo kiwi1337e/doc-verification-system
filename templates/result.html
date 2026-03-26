@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result — DocVerify</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif; background: #f1f5f9;
+      display: flex; align-items: center;
+      justify-content: center; min-height: 100vh;
+    }
+    .card {
+      background: white; padding: 40px;
+      border-radius: 16px; width: 480px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .icon { text-align: center; font-size: 60px; margin-bottom: 12px; }
+    .title { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .verified { color: #16a34a; }
+    .tampered { color: #dc2626; }
+    .not-found { color: #d97706; }
+    .subtitle { text-align: center; color: #64748b; font-size: 14px; margin-bottom: 28px; }
+    .meta { background: #f8fafc; border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+    .meta-title { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; font-weight: 700; }
+    .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .row:last-child { border-bottom: none; }
+    .lbl { color: #64748b; font-weight: 600; }
+    .val { color: #1e293b; }
+    .alert-strip {
+      background: #fef2f2; border: 1px solid #fecaca;
+      border-radius: 8px; padding: 12px;
+      margin-bottom: 20px; font-size: 13px;
+      color: #dc2626; text-align: center;
+    }
+    .back-btn {
+      display: block; text-align: center;
+      padding: 13px; background: #6366f1;
+      color: white; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 15px;
+    }
+    .back-btn:hover { background: #4f46e5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    {% if result == 'VERIFIED' %}
+      <div class="icon">✅</div>
+      <div class="title verified">Document Verified</div>
+    {% elif result == 'TAMPERED' %}
+      <div class="icon">❌</div>
+      <div class="title tampered">Document Tampered</div>
+      <div class="alert-strip">⚠️ This document does not match the original. Incident has been logged.</div>
+    {% else %}
+      <div class="icon">⚠️</div>
+      <div class="title not-found">Not Registered</div>
+    {% endif %}
+
+    <div class="subtitle">{{ message }}</div>
+
+    {% if doc %}
+    <div class="meta">
+      <div class="meta-title">Document Details</div>
+      <div class="row"><span class="lbl">Filename</span><span class="val">{{ doc[1] }}</span></div>
+      <div class="row"><span class="lbl">Student name</span><span class="val">{{ doc[3] or '—' }}</span></div>
+      <div class="row"><span class="lbl">Roll number</span><span class="val">{{ doc[4] or '—' }}</span></div>
+      <div class="row"><span class="lbl">Course</span><span class="val">{{ doc[5] or '—' }}</span></div>
+      <div class="row"><span class="lbl">Issue date</span><span class="val">{{ doc[6] or '—' }}</span></div>
+      <div class="row"><span class="lbl">Institute</span><span class="val">{{ doc[7] or '—' }}</span></div>
+    </div>
+    {% endif %}
+
+    <a href="/dashboard" class="back-btn">Back to Dashboard</a>
+  </div>
+</body>
+</html>
